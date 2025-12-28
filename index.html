@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #ff6600;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --text-color: #333;
+            --text-light: #7f8c8d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== SIDEBAR STYLES ===== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-color) 0%, #1a252f 100%);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0;
+            border: none;
+        }
+
+        .sidebar-header h2 i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .nav-menu {
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            list-style: none;
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: var(--accent-color);
+        }
+
+        .nav-link i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .dropdown-toggle::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-left: auto;
+            transition: var(--transition);
+        }
+
+        .dropdown-toggle.collapsed::after {
+            transform: rotate(-90deg);
+        }
+
+        .dropdown-menu {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding-left: 50px;
+            display: none;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 25px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* ===== MAIN CONTENT STYLES ===== */
+        .main-content {
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        /* ===== HEADER STYLES ===== */
+        .header {
+            background-color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header-left h1 {
+            font-size: 1.8rem;
+            border: none;
+            margin: 0;
+            padding: 0;
+            color: var(--primary-color);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-sidebar:hover {
+            color: var(--accent-color);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* ===== DASHBOARD HERO ===== */
+        .dashboard-hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-hero h1 {
+            color: white;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTENT SECTIONS ===== */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* ===== OVERVIEW PAGE ===== */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .quick-link-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border-top-color: var(--accent-color);
+        }
+
+        .quick-link-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .news-section {
+            margin-top: 40px;
+        }
+
+        .news-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .news-date {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            min-width: 70px;
+            margin-right: 20px;
+        }
+
+        .news-date .day {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .news-date .month {
+            font-size: 0.9rem;
+        }
+
+        /* ===== ACADEMICS PAGE ===== */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .program-card {
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .program-card h3 {
+            color: var(--accent-color);
+        }
+
+        .courses-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .courses-table th, .courses-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .courses-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .courses-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* ===== ADMISSIONS PAGE ===== */
+        .admission-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -10px;
+            width: 20px;
+            height: 2px;
+            background-color: #ddd;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        /* ===== RESEARCH PAGE ===== */
+        .research-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .research-card {
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .publications-list {
+            margin-top: 30px;
+        }
+
+        .publication-item {
+            padding: 15px;
+            border-left: 3px solid var(--accent-color);
+            background-color: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        /* ===== CONTACT PAGE ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-info {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+        }
+
+        .contact-info h3 {
+            color: white;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail i {
+            margin-right: 15px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Roboto', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 250px;
+            }
+            
+            .main-content {
+                margin-left: 250px;
+                width: calc(100% - 250px);
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: fixed;
+                z-index: 1001;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-left h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .quick-links, .programs-grid, .research-highlights {
+                grid-template-columns: 1fr;
+            }
+            
+            .admission-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step::after {
+                display: none;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .scroll-top:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            padding: 15px 0;
+            background-color: #f8f9fa;
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+        }
+
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .breadcrumb li {
+            margin-right: 10px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: '/';
+            margin-left: 10px;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary-color);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-university"></i> University Dashboard</h2>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" onclick="showContent('overview')">
+                    <i class="fas fa-tachometer-alt"></i> Overview
+                </a>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="academics">
+                    <i class="fas fa-graduation-cap"></i> Academics
+                </a>
+                <ul class="dropdown-menu" id="academics-dropdown">
+                    <li><a href="#" class="dropdown-item" onclick="showContent('academics')">All Programs</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('undergraduate')">Undergraduate</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('graduate')">Graduate</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('online-courses')">Online Courses</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="admissions">
+                    <i class="fas fa-clipboard-check"></i> Admissions
+                </a>
+                <ul class="dropdown-menu" id="admissions-dropdown">
+                    <li><a href="#" class="dropdown-item" onclick="showContent('admissions')">Admissions Overview</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('undergrad-admissions')">Undergraduate</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('grad-admissions')">Graduate</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('financial-aid')">Financial Aid</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="departments">
+                    <i class="fas fa-building"></i> Departments
+                </a>
+                <ul class="dropdown-menu" id="departments-dropdown">
+                    <li><a href="#" class="dropdown-item" onclick="showContent('departments')">All Departments</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('arts')">Faculty of Arts</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('science')">Faculty of Science</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('engineering')">Faculty of Engineering</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('business')">Business School</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="research">
+                    <i class="fas fa-flask"></i> Research
+                </a>
+                <ul class="dropdown-menu" id="research-dropdown">
+                    <li><a href="#" class="dropdown-item" onclick="showContent('research')">Research Overview</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('research-centers')">Research Centers</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('publications')">Publications</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('grants')">Grants & Funding</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="services">
+                    <i class="fas fa-hands-helping"></i> Student Services
+                </a>
+                <ul class="dropdown-menu" id="services-dropdown">
+                    <li><a href="#" class="dropdown-item" onclick="showContent('student-services')">All Services</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('counseling')">Counseling</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('career-services')">Career Services</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('housing')">Housing</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('health-services')">Health Services</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="events">
+                    <i class="fas fa-calendar-alt"></i> Events
+                </a>
+                <ul class="dropdown-menu" id="events-dropdown">
+                    <li><a href="#" class="dropdown-item" onclick="showContent('events')">Events Calendar</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('academic-calendar')">Academic Calendar</a></li>
+                    <li><a href="#" class="dropdown-item" onclick="showContent('upcoming-events')">Upcoming Events</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link" onclick="showContent('contact')">
+                    <i class="fas fa-address-book"></i> Contact Us
+                </a>
+            </li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link" onclick="showContent('about')">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p>&copy; 2024 University</p>
+            <p>Version 3.2.1</p>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 id="page-title">University Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <button class="toggle-sidebar" id="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">OS</div>
+                    <div class="user-info">
+                        <div class="user-name">Oeng Sometri</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <div class="container">
+                <ul id="breadcrumb-list">
+                    <li><a href="#" onclick="showContent('overview')">Home</a></li>
+                    <li>Overview</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area" id="content-area">
+            <!-- ===== OVERVIEW PAGE ===== -->
+            <section id="overview" class="content-section active">
+                <div class="container">
+                    <div class="dashboard-hero">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Welcome to University Dashboard</h1>
+                                <p>Your comprehensive portal for university administration, student management, and academic resources.</p>
+                                
+                                <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <span class="stat-number">24,582</span>
+                                        <span class="stat-label">Total Students</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-number">1,425</span>
+                                        <span class="stat-label">Faculty Members</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-number">154</span>
+                                        <span class="stat-label">Academic Programs</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-number">$152M</span>
+                                        <span class="stat-label">Research Funding</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-links">
+                        <div class="quick-link-card" onclick="showContent('academics')">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Academics</h3>
+                            <p>Browse undergraduate, graduate, and online programs</p>
+                        </div>
+                        
+                        <div class="quick-link-card" onclick="showContent('admissions')">
+                            <i class="fas fa-clipboard-check"></i>
+                            <h3>Admissions</h3>
+                            <p>Apply to programs and check application status</p>
+                        </div>
+                        
+                        <div class="quick-link-card" onclick="showContent('student-services')">
+                            <i class="fas fa-hands-helping"></i>
+                            <h3>Student Services</h3>
+                            <p>Access counseling, career services, and housing</p>
+                        </div>
+                        
+                        <div class="quick-link-card" onclick="showContent('research')">
+                            <i class="fas fa-flask"></i>
+                            <h3>Research</h3>
+                            <p>Explore research centers and publications</p>
+                        </div>
+                    </div>
+
+                    <div class="news-section">
+                        <h2>University News & Announcements</h2>
+                        
+                        <div class="news-item">
+                            <div class="news-date">
+                                <span class="day">15</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div class="news-content">
+                                <h3>New Engineering Building Groundbreaking</h3>
+                                <p>The university breaks ground on a new $85 million engineering facility that will house state-of-the-art laboratories and collaborative spaces.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="news-item">
+                            <div class="news-date">
+                                <span class="day">28</span>
+                                <span class="month">FEB</span>
+                            </div>
+                            <div class="news-content">
+                                <h3>Research Grant Awarded for Climate Study</h3>
+                                <p>University researchers receive a $2.5 million grant from the National Science Foundation for a comprehensive climate change study.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="news-item">
+                            <div class="news-date">
+                                <span class="day">10</span>
+                                <span class="month">FEB</span>
+                            </div>
+                            <div class="news-content">
+                                <h3>Spring Semester Registration Opens</h3>
+                                <p>Registration for the Spring 2024 semester is now open. Students can access the course catalog and register through the student portal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ACADEMICS PAGE ===== -->
+            <section id="academics" class="content-section">
+                <div class="container">
+                    <h1>Academic Programs</h1>
+                    <p>Explore our comprehensive range of academic programs designed to prepare students for successful careers and meaningful contributions to society.</p>
+                    
+                    <div class="programs-grid">
+                        <div class="card program-card">
+                            <h3>Undergraduate Programs</h3>
+                            <p>Bachelor's degrees across 80+ majors with opportunities for research, internships, and study abroad programs.</p>
+                            <ul>
+                                <li>Bachelor of Arts (B.A.)</li>
+                                <li>Bachelor of Science (B.S.)</li>
+                                <li>Bachelor of Fine Arts (B.F.A.)</li>
+                                <li>Bachelor of Engineering (B.Eng.)</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="showContent('undergraduate')">Explore Programs</button>
+                        </div>
+                        
+                        <div class="card program-card">
+                            <h3>Graduate Programs</h3>
+                            <p>Master's and doctoral programs that foster advanced research and specialized knowledge across disciplines.</p>
+                            <ul>
+                                <li>Master of Arts (M.A.)</li>
+                                <li>Master of Science (M.S.)</li>
+                                <li>Doctor of Philosophy (Ph.D.)</li>
+                                <li>Professional Degrees</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="showContent('graduate')">Explore Programs</button>
+                        </div>
+                        
+                        <div class="card program-card">
+                            <h3>Online Courses</h3>
+                            <p>Flexible online learning options for working professionals and distance learners with the same quality education.</p>
+                            <ul>
+                                <li>Fully Online Degrees</li>
+                                <li>Hybrid Programs</li>
+                                <li>Professional Certificates</li>
+                                <li>Continuing Education</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="showContent('online-courses')">Explore Courses</button>
+                        </div>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>Featured Courses</h2>
+                        <table class="courses-table">
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Department</th>
+                                    <th>Credits</th>
+                                    <th>Schedule</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CS-501</td>
+                                    <td>Advanced Algorithms</td>
+                                    <td>Computer Science</td>
+                                    <td>3</td>
+                                    <td>MWF 10:00-11:15</td>
+                                </tr>
+                                <tr>
+                                    <td>BIO-410</td>
+                                    <td>Genetics and Molecular Biology</td>
+                                    <td>Biology</td>
+                                    <td>4</td>
+                                    <td>TTh 1:00-2:45</td>
+                                </tr>
+                                <tr>
+                                    <td>ENG-325</td>
+                                    <td>Modern American Literature</td>
+                                    <td>English</td>
+                                    <td>3</td>
+                                    <td>MW 2:00-3:15</td>
+                                </tr>
+                                <tr>
+                                    <td>ECO-301</td>
+                                    <td>Economic Theory</td>
+                                    <td>Economics</td>
+                                    <td>3</td>
+                                    <td>TTh 11:00-12:15</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ADMISSIONS PAGE ===== -->
+            <section id="admissions" class="content-section">
+                <div class="container">
+                    <h1>Admissions</h1>
+                    <p>Join our diverse community of learners, researchers, and innovators. Our admissions process is designed to identify students who will thrive in our academic environment.</p>
+                    
+                    <div class="admission-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Explore Programs</h3>
+                            <p>Browse our academic offerings and find the program that matches your interests and career goals.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Check Requirements</h3>
+                            <p>Review admission requirements, deadlines, and necessary documents for your chosen program.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h3>Submit Application</h3>
+                            <p>Complete the online application form and submit all required documents through our portal.</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h3>Receive Decision</h3>
+                            <p>Applications are reviewed holistically, and admission decisions are typically released within 4-6 weeks.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Application Deadlines</h2>
+                        <table class="courses-table">
+                            <thead>
+                                <tr>
+                                    <th>Term</th>
+                                    <th>Undergraduate</th>
+                                    <th>Graduate</th>
+                                    <th>International</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Fall 2024</td>
+                                    <td>January 15, 2024</td>
+                                    <td>Varies by program</td>
+                                    <td>December 1, 2023</td>
+                                </tr>
+                                <tr>
+                                    <td>Spring 2025</td>
+                                    <td>October 1, 2024</td>
+                                    <td>Varies by program</td>
+                                    <td>August 1, 2024</td>
+                                </tr>
+                                <tr>
+                                    <td>Summer 2024</td>
+                                    <td>March 1, 2024</td>
+                                    <td>Varies by program</td>
+                                    <td>January 15, 2024</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Financial Aid & Scholarships</h2>
+                        <p>We are committed to making education accessible. Over 65% of our students receive some form of financial assistance.</p>
+                        <button class="btn btn-primary" onclick="showContent('financial-aid')">Learn About Financial Aid</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== RESEARCH PAGE ===== -->
+            <section id="research" class="content-section">
+                <div class="container">
+                    <h1>Research</h1>
+                    <p>Our university is a hub of innovation and discovery, with research activities spanning multiple disciplines and addressing global challenges.</p>
+                    
+                    <div class="research-highlights">
+                        <div class="card research-card">
+                            <h3>Center for Advanced Materials</h3>
+                            <p>Pioneering research in nanomaterials, biomaterials, and sustainable materials for next-generation applications.</p>
+                            <p><strong>Director:</strong> Dr. Sarah Chen</p>
+                            <p><strong>Annual Funding:</strong> $12.5M</p>
+                        </div>
+                        
+                        <div class="card research-card">
+                            <h3>Institute for Sustainable Energy</h3>
+                            <p>Developing innovative solutions for renewable energy generation, storage, and distribution.</p>
+                            <p><strong>Director:</strong> Dr. Michael Rodriguez</p>
+                            <p><strong>Annual Funding:</strong> $8.7M</p>
+                        </div>
+                        
+                        <div class="card research-card">
+                            <h3>Digital Innovation Lab</h3>
+                            <p>Advancing artificial intelligence, cybersecurity, and human-computer interaction technologies.</p>
+                            <p><strong>Director:</strong> Dr. James Wilson</p>
+                            <p><strong>Annual Funding:</strong> $6.3M</p>
+                        </div>
+                    </div>
+                    
+                    <div class="publications-list">
+                        <h2>Recent Publications</h2>
+                        
+                        <div class="publication-item">
+                            <h4>Quantum Computing: A New Frontier in Computational Biology</h4>
+                            <p><strong>Authors:</strong> Zhang, L., Patel, R., & Chen, S.</p>
+                            <p><strong>Journal:</strong> Nature Computational Science, 2024</p>
+                        </div>
+                        
+                        <div class="publication-item">
+                            <h4>Climate Change Impacts on Coastal Ecosystems: A 20-Year Study</h4>
+                            <p><strong>Authors:</strong> Martinez, A., Wilson, J., & Thompson, K.</p>
+                            <p><strong>Journal:</strong> Environmental Science & Technology, 2023</p>
+                        </div>
+                        
+                        <div class="publication-item">
+                            <h4>Neural Networks for Early Detection of Neurodegenerative Diseases</h4>
+                            <p><strong>Authors:</strong> Kim, Y., Davis, M., & Roberts, P.</p>
+                            <p><strong>Journal:</strong> JAMA Neurology, 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== STUDENT SERVICES PAGE ===== -->
+            <section id="student-services" class="content-section">
+                <div class="container">
+                    <h1>Student Services</h1>
+                    <p>We provide comprehensive support services to ensure student success and well-being throughout their academic journey.</p>
+                    
+                    <div class="programs-grid">
+                        <div class="card">
+                            <h3><i class="fas fa-comments" style="color: var(--secondary-color);"></i> Counseling Services</h3>
+                            <p>Professional counselors offer individual and group sessions to support mental health, academic success, and personal development.</p>
+                            <ul>
+                                <li>Individual counseling sessions</li>
+                                <li>Stress management workshops</li>
+                                <li>Crisis intervention</li>
+                                <li>Support groups</li>
+                            </ul>
+                            <p><strong>Hours:</strong> Monday-Friday, 8:00 AM - 6:00 PM</p>
+                            <p><strong>Location:</strong> Student Wellness Center, Room 201</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-briefcase" style="color: var(--accent-color);"></i> Career Services</h3>
+                            <p>Career counseling, resume workshops, interview preparation, and job fairs to help students launch their careers.</p>
+                            <ul>
+                                <li>Career counseling and assessment</li>
+                                <li>Resume and cover letter review</li>
+                                <li>Mock interviews</li>
+                                <li>Job and internship fairs</li>
+                            </ul>
+                            <p><strong>Upcoming Event:</strong> Spring Career Fair - March 22, 2024</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-home" style="color: var(--success-color);"></i> Housing</h3>
+                            <p>On-campus residence halls, apartments, and family housing options with modern amenities and 24/7 security.</p>
+                            <ul>
+                                <li>Traditional residence halls</li>
+                                <li>Suite-style apartments</li>
+                                <li>Family housing units</li>
+                                <li>Graduate housing</li>
+                            </ul>
+                            <p><strong>Application Deadline:</strong> May 1 for Fall semester</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== EVENTS PAGE ===== -->
+            <section id="events" class="content-section">
+                <div class="container">
+                    <h1>University Events</h1>
+                    <p>Our vibrant campus community hosts numerous events throughout the year, fostering engagement, learning, and networking opportunities.</p>
+                    
+                    <div class="card">
+                        <h2>Academic Calendar 2024</h2>
+                        <table class="courses-table">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Spring Semester Begins</td>
+                                    <td>January 16, 2024</td>
+                                    <td>First day of classes for Spring semester</td>
+                                </tr>
+                                <tr>
+                                    <td>Spring Break</td>
+                                    <td>March 11-15, 2024</td>
+                                    <td>No classes - University open</td>
+                                </tr>
+                                <tr>
+                                    <td>Research Symposium</td>
+                                    <td>April 15-17, 2024</td>
+                                    <td>Annual showcase of student and faculty research</td>
+                                </tr>
+                                <tr>
+                                    <td>Commencement</td>
+                                    <td>May 18, 2024</td>
+                                    <td>Graduation ceremony for Class of 2024</td>
+                                </tr>
+                                <tr>
+                                    <td>Fall Semester Begins</td>
+                                    <td>August 26, 2024</td>
+                                    <td>First day of classes for Fall semester</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Upcoming Events</h2>
+                        
+                        <div class="news-item">
+                            <div class="news-date">
+                                <span class="day">22</span>
+                                <span class="month">MAR</span>
+                            </div>
+                            <div class="news-content">
+                                <h3>Spring Career Fair</h3>
+                                <p><strong>Time:</strong> 10:00 AM - 3:00 PM</p>
+                                <p><strong>Location:</strong> University Conference Center</p>
+                                <p>Connect with over 150 employers from various industries. Open to all students and alumni.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="news-item">
+                            <div class="news-date">
+                                <span class="day">05</span>
+                                <span class="month">APR</span>
+                            </div>
+                            <div class="news-content">
+                                <h3>Alumni Networking Reception</h3>
+                                <p><strong>Time:</strong> 6:00 PM - 8:00 PM</p>
+                                <p><strong>Location:</strong> Alumni Hall</p>
+                                <p>Network with successful university alumni and learn about career opportunities.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CONTACT PAGE ===== -->
+            <section id="contact" class="content-section">
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    <p>We're here to help! Contact our administration offices for assistance with any inquiries.</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h2>Contact Information</h2>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Address</h4>
+                                    <p>123 University Avenue<br>Academic City, AC 12345<br>United States</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>(123) 456-7890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@university.edu</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>Office Hours</h4>
+                                    <p>Monday-Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form">
+                            <h2>Send Us a Message</h2>
+                            
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="name">Full Name</label>
+                                    <input type="text" id="name" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="subject">Subject</label>
+                                    <input type="text" id="subject" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" class="form-control" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 30px;">
+                        <h2>Campus Map & Directions</h2>
+                        <p>Our campus is located in the heart of Academic City, easily accessible by public transportation. Visitor parking is available in designated lots (A, B, and C). The campus shuttle runs every 15 minutes during business hours.</p>
+                        <button class="btn btn-secondary">Download Campus Map (PDF)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ABOUT PAGE ===== -->
+            <section id="about" class="content-section">
+                <div class="container">
+                    <h1>About Our University</h1>
+                    
+                    <div class="card">
+                        <h2>Our History</h2>
+                        <p>Founded in 1895, our university has grown from a small liberal arts college to a comprehensive research institution serving over 24,000 students. Our commitment to academic excellence, innovation, and community engagement has remained constant throughout our history.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Mission & Values</h2>
+                        <p><strong>Mission:</strong> To advance knowledge through innovative research, provide transformative educational experiences, and serve our local and global communities.</p>
+                        <p><strong>Core Values:</strong></p>
+                        <ul>
+                            <li><strong>Excellence:</strong> Pursuing the highest standards in all endeavors</li>
+                            <li><strong>Integrity:</strong> Acting with honesty and ethical principles</li>
+                            <li><strong>Innovation:</strong> Fostering creativity and discovery</li>
+                            <li><strong>Diversity:</strong> Embracing and respecting differences</li>
+                            <li><strong>Community:</strong> Building partnerships for mutual benefit</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Leadership</h2>
+                        <div class="programs-grid">
+                            <div class="card">
+                                <h3>Dr. Elizabeth Morgan</h3>
+                                <p><strong>Position:</strong> University President</p>
+                                <p>Dr. Morgan has served as president since 2018, leading strategic initiatives in research expansion and student success.</p>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>Dr. Robert Chen</h3>
+                                <p><strong>Position:</strong> Provost & Vice President for Academic Affairs</p>
+                                <p>Dr. Chen oversees all academic programs, faculty development, and curriculum innovation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional content sections would continue here for other pages -->
+            
+            <!-- Placeholder sections for other pages -->
+            <section id="undergraduate" class="content-section">
+                <div class="container">
+                    <h1>Undergraduate Programs</h1>
+                    <p>Content for undergraduate programs...</p>
+                    <button class="btn" onclick="showContent('academics')">Back to Academics</button>
+                </div>
+            </section>
+            
+            <section id="graduate" class="content-section">
+                <div class="container">
+                    <h1>Graduate Programs</h1>
+                    <p>Content for graduate programs...</p>
+                    <button class="btn" onclick="showContent('academics')">Back to Academics</button>
+                </div>
+            </section>
+            
+            <!-- More sections for other pages would be added similarly -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#" onclick="showContent('overview')">Dashboard</a></li>
+                            <li><a href="#" onclick="showContent('academics')">Academics</a></li>
+                            <li><a href="#" onclick="showContent('admissions')">Admissions</a></li>
+                            <li><a href="#" onclick="showContent('research')">Research</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#" onclick="showContent('student-services')">Student Services</a></li>
+                            <li><a href="#" onclick="showContent('events')">Events Calendar</a></li>
+                            <li><a href="#" onclick="showContent('contact')">Contact Us</a></li>
+                            <li><a href="#">Library</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Connect With Us</h4>
+                        <ul>
+                            <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                            <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                            <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                            <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>University Information</h4>
+                        <p>123 University Avenue<br>Academic City, AC 12345<br>Phone: (123) 456-7890<br>Email: info@university.edu</p>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2024 University. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">Accessibility</a></p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scroll to Top Button -->
+        <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+    </main>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let currentPage = 'overview';
+        let pageTitles = {
+            'overview': 'University Dashboard',
+            'academics': 'Academic Programs',
+            'admissions': 'Admissions',
+            'research': 'Research',
+            'student-services': 'Student Services',
+            'events': 'University Events',
+            'contact': 'Contact Us',
+            'about': 'About Our University',
+            'undergraduate': 'Undergraduate Programs',
+            'graduate': 'Graduate Programs'
+        };
+        
+        // ===== SIDEBAR TOGGLE =====
+        document.getElementById('toggle-sidebar').addEventListener('click', toggleSidebar);
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const toggleIcon = document.querySelector('#toggle-sidebar i');
+            
+            sidebar.classList.toggle('hidden');
+            mainContent.classList.toggle('expanded');
+            
+            // Change icon
+            if (sidebar.classList.contains('hidden')) {
+                toggleIcon.className = 'fas fa-bars';
+            } else {
+                toggleIcon.className = 'fas fa-times';
+            }
+        }
+        
+        // ===== DROPDOWN TOGGLE =====
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const targetId = this.getAttribute('data-toggle');
+                const dropdown = document.getElementById(targetId + '-dropdown');
+                
+                // Close other dropdowns
+                document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+                    if (menu !== dropdown) {
+                        menu.classList.remove('show');
+                        menu.previousElementSibling.classList.remove('collapsed');
+                    }
+                });
+                
+                // Toggle current dropdown
+                dropdown.classList.toggle('show');
+                this.classList.toggle('collapsed');
+            });
+        });
+        
+        // Close dropdowns when clicking elsewhere
+        document.addEventListener('click', function() {
+            document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+                menu.classList.remove('show');
+                menu.previousElementSibling.classList.remove('collapsed');
+            });
+        });
+        
+        // ===== SHOW CONTENT FUNCTION =====
+        function showContent(contentId) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the requested content section
+            const targetSection = document.getElementById(contentId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                currentPage = contentId;
+                
+                // Update page title
+                const pageTitle = pageTitles[contentId] || 'University Dashboard';
+                document.getElementById('page-title').textContent = pageTitle;
+                
+                // Update breadcrumb
+                updateBreadcrumb(contentId, pageTitle);
+                
+                // Update active nav link
+                updateActiveNav(contentId);
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Close sidebar on mobile
+                if (window.innerWidth <= 768) {
+                    const sidebar = document.getElementById('sidebar');
+                    if (!sidebar.classList.contains('hidden')) {
+                        toggleSidebar();
+                    }
+                }
+            }
+        }
+        
+        // ===== UPDATE BREADCRUMB =====
+        function updateBreadcrumb(pageId, pageTitle) {
+            const breadcrumbList = document.getElementById('breadcrumb-list');
+            let breadcrumbHTML = `<li><a href="#" onclick="showContent('overview')">Home</a></li>`;
+            
+            // Add parent pages based on current page
+            if (pageId !== 'overview') {
+                if (pageId === 'undergraduate' || pageId === 'graduate' || pageId === 'online-courses') {
+                    breadcrumbHTML += `<li><a href="#" onclick="showContent('academics')">Academics</a></li>`;
+                } else if (pageId === 'undergrad-admissions' || pageId === 'grad-admissions' || pageId === 'financial-aid') {
+                    breadcrumbHTML += `<li><a href="#" onclick="showContent('admissions')">Admissions</a></li>`;
+                } else if (pageId === 'research-centers' || pageId === 'publications' || pageId === 'grants') {
+                    breadcrumbHTML += `<li><a href="#" onclick="showContent('research')">Research</a></li>`;
+                } else if (pageId === 'counseling' || pageId === 'career-services' || pageId === 'housing' || pageId === 'health-services') {
+                    breadcrumbHTML += `<li><a href="#" onclick="showContent('student-services')">Student Services</a></li>`;
+                } else if (pageId === 'academic-calendar' || pageId === 'upcoming-events') {
+                    breadcrumbHTML += `<li><a href="#" onclick="showContent('events')">Events</a></li>`;
+                } else if (pageId === 'arts' || pageId === 'science' || pageId === 'engineering' || pageId === 'business') {
+                    breadcrumbHTML += `<li><a href="#" onclick="showContent('departments')">Departments</a></li>`;
+                }
+            }
+            
+            // Add current page
+            breadcrumbHTML += `<li>${pageTitle}</li>`;
+            breadcrumbList.innerHTML = breadcrumbHTML;
+        }
+        
+        // ===== UPDATE ACTIVE NAV LINK =====
+        function updateActiveNav(pageId) {
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to appropriate nav link
+            let targetNavId = pageId;
+            
+            // Map subpages to parent pages
+            const parentMap = {
+                'undergraduate': 'academics',
+                'graduate': 'academics',
+                'online-courses': 'academics',
+                'undergrad-admissions': 'admissions',
+                'grad-admissions': 'admissions',
+                'financial-aid': 'admissions',
+                'arts': 'departments',
+                'science': 'departments',
+                'engineering': 'departments',
+                'business': 'departments',
+                'research-centers': 'research',
+                'publications': 'research',
+                'grants': 'research',
+                'counseling': 'student-services',
+                'career-services': 'student-services',
+                'housing': 'student-services',
+                'health-services': 'student-services',
+                'academic-calendar': 'events',
+                'upcoming-events': 'events'
+            };
+            
+            if (parentMap[pageId]) {
+                targetNavId = parentMap[pageId];
+            }
+            
+            const targetNav = document.querySelector(`.nav-link[onclick="showContent('${targetNavId}')"]`);
+            if (targetNav) {
+                targetNav.classList.add('active');
+            }
+        }
+        
+        // ===== SCROLL TO TOP FUNCTIONALITY =====
+        const scrollTopButton = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', function() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                scrollTopButton.style.display = 'block';
+            } else {
+                scrollTopButton.style.display = 'none';
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ===== FORM SUBMISSION =====
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll just show an alert
+            alert(`Thank you, ${name}! Your message has been sent. We'll respond to ${email} as soon as possible.`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial active page
+            showContent('overview');
+            
+            // Close dropdowns when clicking on a dropdown item
+            document.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const dropdown = this.closest('.dropdown-menu');
+                    if (dropdown) {
+                        dropdown.classList.remove('show');
+                        dropdown.previousElementSibling.classList.remove('collapsed');
+                    }
+                });
+            });
+            
+            // Responsive sidebar behavior
+            if (window.innerWidth <= 768) {
+                const sidebar = document.getElementById('sidebar');
+                sidebar.classList.add('hidden');
+                document.getElementById('main-content').classList.add('expanded');
+                document.querySelector('#toggle-sidebar i').className = 'fas fa-bars';
+            }
+            
+            // Update sidebar on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    const sidebar = document.getElementById('sidebar');
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                        document.getElementById('main-content').classList.remove('expanded');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
